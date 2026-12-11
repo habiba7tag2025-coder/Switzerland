@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your luxury travel gateway to explore Switzerland, the Swiss Alps, and scenic panoramic trains.">
+    <title>SWISS ALPINE LUXURY | Swiss Alpine Travel Gateway</title>
+
+    <!-- استدعاء خطوط كلاسيكية وعربية أنيقة تناسب طابع Quiet Luxury -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+   <!-- Internal CSS -->
+    <style>
+        /* المتغيرات اللونية للطابع السويسري الفاخر */
+        :root {
+            --ivory-bg: #FAF9F6;
+            --ivory-card: #FFFFFF;
+            --forest-green: #1B3B2B;
+            --forest-light: #28523D;
+            --matte-gold: #B89B5E;
+            --gold-soft: rgba(184, 155, 94, 0.25);
+            --text-dark: #1E2421;
+            --text-muted: #5C6661;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #signature-regions {
+            scroll-margin-top: 95px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--ivory-bg);
+            color: var(--text-dark);
+            font-family: 'Tajawal', sans-serif;
+            line-height: 1.8;
+        }
+
+        /* ================= 1. الهيدر وشريط التنقل ================= */
+        header {
+            background-color: var(--ivory-bg);
+            border-top: 1px solid rgba(184, 155, 94, 0.55);
+            border-bottom: 1px solid rgba(184, 155, 94, 0.6);
+            box-shadow:
+                inset 0 3px 0 0 var(--ivory-bg),
+                inset 0 4px 0 1px rgba(184, 155, 94, 0.45),
+                0 3px 0 0 var(--ivory-bg),
+                0 4px 0 1px rgba(184, 155, 94, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-wrapper {
+            position: relative;
+            max-width: 1180px;
+            width: 95%;
+            margin: 0 auto;
+            padding: 12px 14px 17px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            column-gap: 32px;
+
+            font-size: 14px;
+            font-weight: 622;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-en {
+            justify-self: start;
+            padding-left: 8px;
+        }
+
+        .nav-ar {
+            justify-self: end;
+            padding-right: 8px;
+            direction: rtl;
+        }
+
+        .nav-ar ul,
+        .nav-en ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-ar a {
+            text-decoration: none;
+            color: var(--forest-green);
+            font-weight: 700;
+            font-size: 0.86rem;
+            padding: 2px 4px;
+            border-bottom: 2px solid transparent;
+            background: none !important;
+            transition: color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .nav-ar a:hover,
+        .nav-ar a.active {
+            color: var(--forest-green);
+            border-bottom-color: var(--matte-gold);
+            background-color: transparent !important;
+        }
+
+        .brand-center {
+            justify-self: center;
+            text-align: center;
+            direction: ltr;
+            flex-shrink: 0;
+            padding: 0 8px;
+        }
+
+        .brand-title-en {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.72rem;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            color: var(--forest-green);
+            display: block;
+            line-height: 1.05;
+        }
+
+        .nav-en ul {
+            direction: ltr;
+        }
+
+        .nav-en a {
+            text-decoration: none;
+            color: var(--forest-green);
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            font-size: 0.80rem;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 2px 4px;
+            border-bottom: 2px solid transparent;
+            transition: color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .nav-en a:hover,
+        .nav-en a.active {
+            color: var(--matte-gold);
+            border-bottom-color: var(--matte-gold);
+        }
+
+        .nav-dot {
+            color: var(--matte-gold);
+            font-size: 0.78rem;
+            line-height: 1;
+            user-select: none;
+        }
+
+        /* الدرع السويسري في المنتصف أسفل الخط المزدوج */
+        .swiss-crest-badge {
+            position: absolute;
+            left: calc(50% - 3px);
+            bottom: -30px;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter:
+                drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18))
+                drop-shadow(0 10px 14px rgba(0, 0, 0, 0.22));
+            z-index: 1001;
+            pointer-events: none;
+        }
+
+        .swiss-crest-badge svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        @media (max-width: 960px) {
+            .header-wrapper {
+                display: flex;
+                flex-direction: column;
+                padding-bottom: 26px;
+                gap: 8px;
+            }
+            .nav-en {
+                display: none;
+            }
+        }
+
+        /* ================= 2. قسم الواجهة البانورامية (Hero) ================= */
+        .hero-section {
+            position: relative;
+            min-height: 638px;
+            background:
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.22) 55%, rgba(0, 0, 0, 0.14) 100%),
+                url('main image.jpeg') center center / cover no-repeat;
+            background-color: var(--forest-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #FFFFFF;
+            padding: 45px 20px;
+            border-bottom: 3px solid var(--matte-gold);
+        }
+
+        .hero-content {
+            max-width: 1120px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-en-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.35rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+            line-height: 1.15;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+        }
+
+        /* العنوان الرئيسي H1 */
+        .hero-content h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.45rem;
+            font-weight: 700;
+            color: #E5C882;
+            margin-bottom: 8px;
+            line-height: 1.25;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-content p {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 400;
+            color: #F7F5F0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin: 0 auto;
+            line-height: 1.65;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-content p strong,
+        .hero-content p em,
+        .hero-content p u {
+            font-style: normal;
+            text-decoration: none;
+            font-weight: inherit;
+        }
+
+        mark.luxury-mark {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        @media (max-width: 960px) {
+            .hero-content p {
+                white-space: normal;
+                font-size: 0.92rem;
+            }
+        }
+
+        /* ================= 3. المحتوى الرئيسي (Main: Article + Aside) ================= */
+        main {
+            max-width: 1220px;
+            margin: 42px auto;
+            padding: 0 4%;
+            display: grid;
+            grid-template-columns: 2.25fr 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        /* المقال الرئيسي (Article) */
+        article {
+            background-color: var(--ivory-card);
+            padding: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--gold-soft);
+            box-shadow: 0 8px 24px rgba(27, 59, 43, 0.04);
+        }
+
+        /* العنوان H2 */
+        article h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.05rem;
+            color: var(--forest-green);
+            border-bottom: 2px solid var(--matte-gold);
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            display: inline-block;
+            line-height: 1.25;
+        }
+
+        .section-intro {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 22px;
+        }
+
+        /* شبكة بطاقات الأقاليم الثلاثة */
+        .regions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .region-card {
+            background-color: var(--ivory-card);
+            border: 1px solid var(--gold-soft);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 14px rgba(27, 59, 43, 0.04);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .region-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(27, 59, 43, 0.09);
+        }
+
+        .region-card a {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .region-img-box {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(135deg, var(--forest-green), var(--forest-light));
+            border-bottom: 2px solid var(--matte-gold);
+            overflow: hidden;
+        }
+
+        .region-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .region-info {
+            padding: 13px 12px;
+            text-align: center;
+            flex: 1;
+        }
+
+        /* العنوان H3 */
+        .region-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.42rem;
+            font-weight: 700;
+            color: var(--forest-green);
+            margin-bottom: 4px;
+            line-height: 1.25;
+        }
+
+        .region-stars {
+            color: var(--matte-gold);
+            font-size: 0.82rem;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .region-info p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        hr.luxury-divider {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--matte-gold), transparent);
+            margin: 28px 0;
+        }
+
+        /* قسم برنامج الـ 3 أيام بشكل بطاقات متصلة */
+        .itinerary-box {
+            position: relative;
+            padding-left: 14px;
+        }
+
+        .itinerary-box ol {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            position: relative;
+        }
+
+        .itinerary-box ol::before {
+            content: "";
+            position: absolute;
+            top: 22px;
+            bottom: 22px;
+            left: 15px;
+            width: 2px;
+            background: rgba(184, 155, 94, 0.35);
+        }
+
+        .itinerary-box ol > li {
+            position: relative;
+            background-color: var(--ivory-bg);
+            border: 1px solid var(--gold-soft);
+            border-radius: 8px;
+            padding: 14px 18px 14px 44px;
+            margin-bottom: 14px;
+            color: var(--forest-green);
+            font-weight: 700;
+            font-size: 1.05rem;
+            box-shadow: 0 3px 10px rgba(27, 59, 43, 0.03);
+        }
+
+        .itinerary-box ol > li::before {
+            content: "◆";
+            position: absolute;
+            left: 10px;
+            top: 16px;
+            color: var(--matte-gold);
+            font-size: 0.85rem;
+            background: var(--ivory-card);
+            padding: 2px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .itinerary-box ol > li:last-child {
+            margin-bottom: 0;
+        }
+
+        .itinerary-box ul {
+            padding-left: 20px;
+            margin-top: 6px;
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+
+        .itinerary-box ul li {
+            margin-bottom: 4px;
+            line-height: 1.6;
+        }
+
+        /* الشريط الجانبي (Aside) */
+        aside {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .aside-card {
+            background-color: var(--ivory-card);
+            padding: 22px;
+            border-radius: 8px;
+            border: 1px solid var(--gold-soft);
+            box-shadow: 0 8px 24px rgba(27, 59, 43, 0.04);
+        }
+
+        /* العنوان H4 */
+        .aside-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--forest-green);
+            border-bottom: 1px solid var(--gold-soft);
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .weather-widget {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            background: linear-gradient(145deg, var(--forest-green), var(--forest-light));
+            color: #FFF;
+        }
+
+        /* الفيديو كخلفية متحركة داخل البطاقة */
+        .weather-bg-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* طبقة تظليل هادئة وشفافة فوق الفيديو لضمان وضوح النصوص */
+        .weather-widget::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(16, 36, 26, 0.36) 0%,
+                rgba(22, 48, 35, 0.46) 100%
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* رفع كل عناصر النص فوق الفيديو والطبقة الشفافة */
+        .weather-widget > *:not(.weather-bg-video) {
+            position: relative;
+            z-index: 2;
+        }
+
+        .weather-widget h4 {
+            color: #F3E5C0;
+            border-bottom-color: rgba(255, 255, 255, 0.22);
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+        }
+
+        .weather-icon {
+            font-size: 1.5rem;
+            margin-top: 4px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .temp-display {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #E5C882;
+            margin: 6px 0;
+            line-height: 1.15;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .weather-widget p {
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        .weather-meta {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.84rem;
+            color: #F5F2EA;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        .etiquette-list {
+            background-color: #FCF9F0;
+            border-color: rgba(184, 155, 94, 0.4);
+        }
+
+        .etiquette-list h4 {
+            text-align: left;
+        }
+
+        .etiquette-item {
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(184, 155, 94, 0.35);
+        }
+
+        .etiquette-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        .etiquette-list h5 {
+            font-size: 0.96rem;
+            color: var(--forest-green);
+            margin-bottom: 3px;
+            font-weight: 700;
+        }
+
+        .etiquette-list p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* ================= 4. كارد الفيديو (About the Swiss Alps) الكلام فوق الفيديو ================= */
+        .alps-video-showcase {
+            max-width: 1220px;
+            margin: 35px auto 0;
+            padding: 0 4%;
+        }
+
+        .alps-video-card {
+            background-color: var(--ivory-card);
+            border: 1px solid var(--gold-soft);
+            border-bottom: none;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(27, 59, 43, 0.05);
+        }
+
+        .alps-video-header {
+            padding: 24px 30px 18px;
+            border-bottom: 1px solid var(--gold-soft);
+            background-color: var(--ivory-card);
+            text-align: left;
+        }
+
+        .alps-video-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: var(--forest-green);
+            margin-bottom: 4px;
+            line-height: 1.15;
+            border-bottom: 2px solid var(--matte-gold);
+            padding-bottom: 6px;
+            display: inline-block;
+        }
+
+        .alps-video-header p {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            line-height: 1.6;
+        }
+
+        .alps-video-banner {
+            position: relative;
+            width: 100%;
+            background-color: #0E1F16;
+        }
+
+        .alps-video-banner video {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .alps-video-header {
+                padding: 20px 18px 14px;
+            }
+
+            .alps-video-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .alps-video-banner video {
+                height: 300px;
+            }
+        }
+
+        /* زر أيقونة السماعة للتحكم في صوت نسيم الألب */
+        .ambient-sound-btn {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1.5px solid var(--matte-gold);
+            background-color: rgba(19, 42, 30, 0.92);
+            color: #F3E5C0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            z-index: 1200;
+            transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .ambient-sound-btn:hover {
+            transform: scale(1.06);
+            background-color: var(--forest-light);
+        }
+
+        .ambient-sound-btn.is-muted {
+            color: rgba(243, 229, 192, 0.55);
+            border-color: rgba(184, 155, 94, 0.45);
+        }
+
+        .ambient-sound-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        /* ================= 5. التذييل (Footer) ملتحم بالفيديو مباشرة ================= */
+        footer {
+            background-color: #132A1E;
+            color: #FAF9F6;
+            text-align: center;
+            padding: 24px 5%;
+            margin: 0;
+            border-top: 1px solid rgba(184, 155, 94, 0.35);
+        }
+
+        footer a {
+            color: var(--matte-gold);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 900px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+            .regions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. الهيدر وشريط التنقل (<header> + <nav>) -->
+    <header>
+        <div class="header-wrapper">
+            <!-- يسار البار: روابط التنقل الإنجليزية -->
+            <nav class="nav-en" aria-label="Main English Navigation">
+                <ul>
+                    <li><a href="#signature-regions" class="active">HOME</a></li>
+                    <li class="nav-dot">•</li>
+                    <li><a href="seasons.html">SEASONS &amp; TRAINS</a></li>
+                    <li class="nav-dot">•</li>
+                    <li><a href="plan.html">DESIGN YOUR STAY</a></li>
+                </ul>
+            </nav>
+
+            <!-- منتصف البار: اسم العلامة التجارية -->
+            <div class="brand-center">
+                <span class="brand-title-en">SWISS ALPINE LUXURY</span>
+            </div>
+
+            <!-- يمين البار: روابط التنقل العربية -->
+            <nav class="nav-ar" aria-label="القائمة الرئيسية العربية">
+                <ul>
+                    <li><a href="#signature-regions" class="active">الرئيسية</a></li>
+                    <li class="nav-dot">•</li>
+                    <li><a href="seasons.html">المواسم والقطارات</a></li>
+                    <li class="nav-dot">•</li>
+                    <li><a href="plan.html">صمّم إقامتك</a></li>
+                </ul>
+            </nav>
+
+            <!-- الشعار السويسري مطابق للصورة المرجعية بإطار أبيض ودرع ذهبي وصليب أبيض -->
+            <div class="swiss-crest-badge" aria-hidden="true">
+                <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+                    <!-- الإطار الأبيض الخارجي -->
+                    <path d="M5.5 7.5 L22 2.5 L38.5 7.5 L38.5 19.5 C38.5 29.5 31.5 36.5 22 41.5 C12.5 36.5 5.5 29.5 5.5 19.5 Z"
+                          fill="#FFFFFF"/>
+
+                    <!-- خط تحديد ذهبي رفيع حول الدرع الداخلي -->
+                    <path d="M10.2 10.5 L22 6.8 L33.8 10.5 L33.8 19.5 C33.8 27.2 28.4 32.6 22 36.4 C15.6 32.6 10.2 27.2 10.2 19.5 Z"
+                          fill="none"
+                          stroke="#C2A363"
+                          stroke-width="1.4"/>
+
+                    <!-- الدرع الذهبي الداخلي -->
+                    <path d="M11.6 11.6 L22 8.2 L32.4 11.6 L32.4 19.5 C32.4 26.4 27.5 31.2 22 34.7 C16.5 31.2 11.6 26.4 11.6 19.5 Z"
+                          fill="#C2A363"/>
+
+                    <!-- علامة الزائد البيضاء -->
+                    <path d="M19.4 15.2 H24.6 V19.4 H28.8 V24.6 H24.6 V28.8 H19.4 V24.6 H15.2 V19.4 H19.4 Z"
+                          fill="#FFFFFF"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. الواجهة الافتتاحية (Hero Section) -->
+    <section class="hero-section" aria-label="Panoramic Swiss Hero">
+        <div class="hero-content">
+            <div class="hero-en-tag">SWISS ALPINE LUXURY</div>
+            <h1>Switzerland, Where Alpine Calm Meets Refined Craft</h1>
+            <p>
+                Your luxury travel gateway to explore 
+                <mark class="luxury-mark">the enchanting Swiss Alps</mark>, 
+                <em>serene turquoise lakes</em>, and historic <u>panoramic trains</u>
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. المحتوى الرئيسي (<main>) مقسم إلى (<article>) و (<aside>) -->
+<main id="signature-regions">
+        <!-- المقال الرئيسي: الأقاليم وبرنامج الرحلة -->
+        <article>
+            <h2>Signature Swiss Regions</h2>
+            <p class="section-intro">
+                Choose your preferred destination and click the card to open the <b>official travel guide</b> in a new tab:
+            </p>
+
+            <!-- بطاقات الصور داخل روابط خارجية بـ target="_blank" و title -->
+            <div class="regions-grid">
+                <!-- زيورخ -->
+                <div class="region-card">
+                    <a href="https://www.myswitzerland.com/en/destinations/zurich/" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       title="Explore the official Zurich travel guide">
+                        <div class="region-img-box">
+                            <img src="https://media.istockphoto.com/id/1032844916/photo/view-on-colorful-lake-zurich-switzerland.jpg?s=612x612&w=0&k=20&c=r-IrxGKX6_tuArisKCJzVlZniZsE7FtFLQDAsHdEcBE=" 
+                                 alt="Panoramic view of Zurich old town and Lake Zurich" 
+                                 width="300" 
+                                 height="140">
+                        </div>
+                        <div class="region-info">
+                            <h3>Zürich</h3>
+                            <div class="region-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                            <p>Capital of art, refined museums, and luxury shopping along Bahnhofstrasse.</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- إنترلاكن -->
+                <div class="region-card">
+                    <a href="https://www.myswitzerland.com/en/destinations/interlaken/" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       title="Explore the official Interlaken travel guide">
+                        <div class="region-img-box">
+                            <img src="https://media.istockphoto.com/id/2223104280/photo/aerial-view-of-interlaken-town-with-red-roof-houses-historic-clock-tower-and-turquoise-river.jpg?s=612x612&w=0&k=20&c=hja25V2L_vAJIT7r12crY2HrndWiM5TOUH98vaUAkls=" 
+                                 alt="Turquoise waters and alpine peaks around Interlaken" 
+                                 width="300" 
+                                 height="140">
+                        </div>
+                        <div class="region-info">
+                            <h3>Interlaken</h3>
+                            <div class="region-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                            <p>Alpine heart nestled between Lake Thun and Lake Brienz near the Jungfrau peaks.</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- جنيف -->
+                <div class="region-card">
+                    <a href="https://www.myswitzerland.com/en/destinations/geneva/" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       title="Explore the official Geneva travel guide">
+                        <div class="region-img-box">
+                            <img src="https://media.istockphoto.com/id/1406877422/photo/aerial-view-of-geneva-downtown-city-in-switzerland.jpg?s=2048x2048&w=is&k=20&c=BolA9h6A6x7Apv7kNPSixIdpPvK1stap6h_9skfzMVc=" 
+                                 alt="Geneva waterfront and Lake Geneva panorama" 
+                                 width="300" 
+                                 height="140">
+                        </div>
+                        <div class="region-info">
+                            <h3>Geneva</h3>
+                            <div class="region-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                            <p>Heritage watchmaking, international elegance, and tranquil views by Lake Geneva.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <hr class="luxury-divider">
+
+            <!-- القوائم المتداخلة (Section 2): <ol> وبداخلها <ul> -->
+            <h2>3-Day Signature Itinerary</h2>
+            <p class="section-intro">
+                A thoughtfully paced route designed for an <i>unforgettable escape</i> blending calm and refined discovery:
+            </p>
+
+            <div class="itinerary-box">
+                <ol>
+                    <li>Day One — Classic Charm of Zürich
+                        <ul>
+                            <li>Private morning stroll through the old town lanes and a calm cruise on Lake Zürich.</li>
+                        </ul>
+                    </li>
+                    <li>Day Two — Interlaken Peaks &amp; Alpine Nature
+                        <ul>
+                            <li>Panoramic ascent toward high alpine peaks with Swiss chocolate beside mountain waterfalls.</li>
+                        </ul>
+                    </li>
+                    <li>Day Three — Geneva Elegance &amp; Lakefront Evenings
+                        <ul>
+                            <li>Visit fine watchmaking museums followed by a sunset dinner overlooking Lake Geneva.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </article>
+
+        <!-- الشريط الجانبي (<aside>): الطقس وآداب السفر -->
+        <aside>
+            <!-- بطاقة الطقس بخلفية فيديو متحركة -->
+            <div class="aside-card weather-widget">
+                <video class="weather-bg-video" autoplay muted loop playsinline aria-hidden="true">
+                    <source src="Wither card.mp4" type="video/mp4">
+                </video>
+
+                <h4>Alpine Weather</h4>
+                <div class="weather-icon" aria-hidden="true">☀</div>
+                <div class="temp-display">13°C</div>
+                <p>Zermatt Summit — Clear Skies</p>
+                <div class="weather-meta">Low: 5°C &nbsp;|&nbsp; Humidity: 45%</div>
+            </div>
+
+            <!-- بطاقة آداب السفر ونصائح الكونسيرج -->
+            <div class="aside-card etiquette-list">
+                <h4>Travel Etiquette &amp; Concierge Notes</h4>
+
+                <div class="etiquette-item">
+                    <h5>1. Swiss Punctuality</h5>
+                    <p>Trains depart to the exact minute; arriving 5 minutes early is recommended.</p>
+                </div>
+
+                <div class="etiquette-item">
+                    <h5>2. Quiet Public Spaces</h5>
+                    <p>Privacy and calm are valued across trains, lounges, and alpine resorts.</p>
+                </div>
+
+                <div class="etiquette-item">
+                    <h5>3. Pure Spring Fountains</h5>
+                    <p>Public stone fountains across towns and trails provide fresh mountain drinking water.</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- 4. كارد الفيديو (About the Swiss Alps) الكلام فوق الفيديو وملتحم بنهاية الصفحة -->
+    <section class="alps-video-showcase" aria-label="About the Swiss Alps">
+        <div class="alps-video-card">
+            <div class="alps-video-header">
+                <h2>About the Swiss Alps</h2>
+                <p>استكشف جبال الألب وقمة ماترهورن والقطارات البانورامية في رحلة تجمع بين وديان إنترلاكن ولاوتربرونين، صفاء بحيرتي جنيف ولوسيرن، وأناقة زيورخ وجنيف وتقاليد سويسرا العريقة.</p>
+            </div>
+
+            <div class="alps-video-banner">
+                <video id="alpsFeatureVideo"
+                       controls
+                       poster="https://images.unsplash.com/photo-1607585011081-241d2bacb7de?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                       preload="metadata">
+                    <source src="Discover Switzerland .mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- ملف الصوت الخلفي وأيقونة السماعة -->
+    <audio id="alpineAmbientAudio" loop preload="auto">
+        <source src="main audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <button type="button"
+            id="ambientSoundToggle"
+            class="ambient-sound-btn is-muted"
+            aria-label="Toggle alpine ambient audio"
+            title="Toggle Alpine Ambient Audio">
+        <!-- أيقونة سماعة -->
+        <svg id="speakerIconOn" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+        <svg id="speakerIconOff" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+        </svg>
+    </button>
+
+    <!-- 5. التذييل (<footer>) -->
+    <footer>
+        <p>
+            <strong>SWISS ALPINE LUXURY</strong> &copy; 2026 Luxury Swiss Travel Gateway
+        </p>
+        <p>
+            <small>
+                All rights reserved &nbsp;|&nbsp; 
+                <a href="plan.html">Contact Concierge to Design Your Stay</a>
+            </small>
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

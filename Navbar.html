@@ -1,0 +1,284 @@
+<!-- ملف الناف بار المشترك: navbar.html (درجة أخضر منسجمة مع الفيديو والصفحة) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Cinzel:wght@600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --nav-forest-dark: #173126;
+        --nav-forest-main: #1F3F31;
+        --nav-ivory: #FAF9F6;
+        --nav-gold: #C9AA6B;
+        --nav-gold-muted: #BCA065;
+        --nav-gold-hover: #E4CD98;
+        --nav-gold-border: rgba(201, 170, 107, 0.48);
+    }
+
+    .alpine-navbar,
+    .alpine-navbar * {
+        font-style: normal !important;
+        font-synthesis: none !important;
+        transform: none;
+    }
+
+    .alpine-navbar {
+        background-color: var(--nav-forest-main);
+        border-top: 1px solid var(--nav-gold-border);
+        border-bottom: 1px solid rgba(201, 170, 107, 0.62);
+        box-shadow:
+            inset 0 3px 0 0 var(--nav-forest-main),
+            inset 0 4px 0 1px rgba(201, 170, 107, 0.35),
+            0 3px 0 0 var(--nav-forest-dark),
+            0 4px 0 1px rgba(201, 170, 107, 0.42),
+            0 8px 20px rgba(15, 32, 23, 0.45);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .alpine-navbar .header-wrapper {
+        position: relative;
+        max-width: 1260px;
+        width: 96%;
+        margin: 0 auto;
+        padding: 18px 20px 20px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        column-gap: 42px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .alpine-navbar .nav-en {
+        justify-self: start;
+        padding-left: 6px;
+    }
+
+    .alpine-navbar .nav-ar {
+        justify-self: end;
+        padding-right: 6px;
+        direction: rtl;
+    }
+
+    .alpine-navbar .nav-ar ul,
+    .alpine-navbar .nav-en ul {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .alpine-navbar .nav-ar a {
+        text-decoration: none;
+        color: var(--nav-gold);
+        font-family: 'Cairo', 'Tajawal', sans-serif;
+        font-weight: 700;
+        font-size: 0.94rem;
+        letter-spacing: 0;
+        white-space: nowrap;
+        padding: 4px 6px;
+        border-bottom: 2px solid transparent;
+        background: none !important;
+        transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .alpine-navbar .nav-ar a:hover,
+    .alpine-navbar .nav-ar a.active {
+        color: var(--nav-gold-hover);
+        border-bottom-color: var(--nav-gold);
+        background-color: transparent !important;
+    }
+
+    /* المنتصف: الشعار فوق اسم العلامة التجارية */
+    .alpine-navbar .brand-center {
+        justify-self: center;
+        text-align: center;
+        direction: ltr;
+        flex-shrink: 0;
+        padding: 0 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+    }
+
+    .alpine-navbar .swiss-crest-badge {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
+        pointer-events: none;
+        flex-shrink: 0;
+    }
+
+    .alpine-navbar .swiss-crest-badge svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+    .alpine-navbar .brand-title-en {
+        font-family: 'Cinzel', serif;
+        font-size: 1.65rem;
+        font-weight: 700;
+        letter-spacing: 1.6px;
+        color: var(--nav-gold);
+        white-space: nowrap;
+        display: block;
+        line-height: 1.1;
+    }
+
+    .alpine-navbar .nav-en ul {
+        direction: ltr;
+    }
+
+    .alpine-navbar .nav-en a {
+        text-decoration: none;
+        color: var(--nav-gold);
+        font-family: 'Cairo', 'Tajawal', sans-serif;
+        font-weight: 700;
+        font-size: 0.84rem;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        padding: 4px 6px;
+        border-bottom: 2px solid transparent;
+        transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .alpine-navbar .nav-en a:hover,
+    .alpine-navbar .nav-en a.active {
+        color: var(--nav-gold-hover);
+        border-bottom-color: var(--nav-gold);
+    }
+
+    .alpine-navbar .nav-dot {
+        color: var(--nav-gold-muted);
+        font-size: 0.85rem;
+        line-height: 1;
+        flex-shrink: 0;
+        user-select: none;
+    }
+
+    @media (max-width: 1100px) {
+        .alpine-navbar .header-wrapper {
+            column-gap: 22px;
+            padding: 15px 14px 17px;
+        }
+
+        .alpine-navbar .nav-ar ul,
+        .alpine-navbar .nav-en ul {
+            gap: 10px;
+        }
+
+        .alpine-navbar .brand-title-en {
+            font-size: 1.42rem;
+            letter-spacing: 1.3px;
+        }
+
+        .alpine-navbar .swiss-crest-badge {
+            width: 34px;
+            height: 34px;
+        }
+    }
+
+    @media (max-width: 960px) {
+        .alpine-navbar .header-wrapper {
+            display: flex;
+            flex-direction: column;
+            padding: 16px 14px 18px;
+            gap: 12px;
+        }
+        .alpine-navbar .nav-en {
+            display: none;
+        }
+    }
+</style>
+
+<header class="alpine-navbar">
+    <div class="header-wrapper">
+        <!-- يسار البار: روابط التنقل الإنجليزية -->
+        <nav class="nav-en" aria-label="Main English Navigation">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li class="nav-dot">•</li>
+                <li><a href="seasons.html">SEASONS &amp; TRAINS</a></li>
+                <li class="nav-dot">•</li>
+                <li><a href="plan.html">DESIGN YOUR STAY</a></li>
+            </ul>
+        </nav>
+
+        <!-- منتصف البار: الشعار فوق اسم العلامة التجارية -->
+        <div class="brand-center">
+            <div class="swiss-crest-badge" aria-hidden="true">
+                <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+                    <!-- الإطار الأبيض الخارجي -->
+                    <path d="M5.5 7.5 L22 2.5 L38.5 7.5 L38.5 19.5 C38.5 29.5 31.5 36.5 22 41.5 C12.5 36.5 5.5 29.5 5.5 19.5 Z"
+                          fill="#FFFFFF"/>
+
+                    <!-- خط تحديد ذهبي رفيع حول الدرع الداخلي -->
+                    <path d="M10.2 10.5 L22 6.8 L33.8 10.5 L33.8 19.5 C33.8 27.2 28.4 32.6 22 36.4 C15.6 32.6 10.2 27.2 10.2 19.5 Z"
+                          fill="none"
+                          stroke="#C9AA6B"
+                          stroke-width="1.4"/>
+
+                    <!-- الدرع الذهبي الداخلي -->
+                    <path d="M11.6 11.6 L22 8.2 L32.4 11.6 L32.4 19.5 C32.4 26.4 27.5 31.2 22 34.7 C16.5 31.2 11.6 26.4 11.6 19.5 Z"
+                          fill="#C9AA6B"/>
+
+                    <!-- علامة الزائد البيضاء -->
+                    <path d="M19.4 15.2 H24.6 V19.4 H28.8 V24.6 H24.6 V28.8 H19.4 V24.6 H15.2 V19.4 H19.4 Z"
+                          fill="#FFFFFF"/>
+                </svg>
+            </div>
+            <span class="brand-title-en">SWISS ALPINE LUXURY</span>
+        </div>
+
+        <!-- يمين البار: روابط التنقل العربية -->
+        <nav class="nav-ar" aria-label="القائمة الرئيسية العربية">
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li class="nav-dot">•</li>
+                <li><a href="seasons.html">المواسم والقطارات</a></li>
+                <li class="nav-dot">•</li>
+                <li><a href="plan.html">صمّم إقامتك</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<script>
+    // تمييز الرابط النشط تلقائيًا حسب الصفحة الحالية وتفعيل السكرول السلس للرئيسية
+    (function () {
+        const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+        const links = document.querySelectorAll('.alpine-navbar a');
+
+        links.forEach((link) => {
+            const href = (link.getAttribute('href') || '').toLowerCase();
+            const cleanHref = href.split('#')[0];
+
+            if (cleanHref === currentFile) {
+                link.classList.add('active');
+            }
+
+            if (href.startsWith('#') || (cleanHref === currentFile && href.includes('#'))) {
+                link.addEventListener('click', (e) => {
+                    const hash = href.slice(href.indexOf('#'));
+                    const target = document.querySelector(hash);
+                    if (target) {
+                        e.preventDefault();
+                        const headerOffset = document.querySelector('.alpine-navbar')?.offsetHeight || 90;
+                        const y = target.getBoundingClientRect().top + window.scrollY - headerOffset - 16;
+                        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+                    }
+                });
+            }
+        });
+    })();
+</script>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Swiss alpine seasons, iconic panoramic trains, seasonal pass comparisons, and rail timetables.">
+    <title>SWISS ALPINE LUXURY | Seasons &amp; Trains</title>
+
+    <!-- استدعاء خطوط أنيقة ومستقيمة تناسب طابع Quiet Luxury -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ivory-bg: #FAF9F6;
+            --ivory-card: #FFFFFF;
+            --ivory-warm: #FCF9F0;
+            --forest-dark: #132A1E;
+            --forest-green: #182F23;
+            --forest-light: #28523D;
+            --matte-gold: #C2A363;
+            --gold-muted: #B89B5E;
+            --gold-bright: #DFC68E;
+            --gold-soft: rgba(194, 163, 99, 0.35);
+            --text-dark: #1E2421;
+            --text-muted: #5C6661;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-style: normal;
+            font-synthesis: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--ivory-bg);
+            color: var(--text-dark);
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            line-height: 1.75;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= بانر المواسم والقطارات (مساحة أوسع لفيديو الخلفية) ================= */
+        .seasons-hero {
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 76px 5%;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(194, 163, 99, 0.45);
+            color: #FAF9F6;
+        }
+
+        .hero-bg-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .seasons-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(19, 42, 30, 0.52) 0%,
+                rgba(24, 47, 35, 0.70) 100%
+            );
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .seasons-hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .seasons-kicker {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            margin-bottom: 10px;
+        }
+
+        .seasons-hero h1 {
+            font-family: 'Cinzel', 'Cormorant Garamond', serif;
+            font-size: 2.45rem;
+            font-weight: 700;
+            color: #FAF9F6;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .seasons-hero p {
+            font-size: 0.98rem;
+            color: rgba(250, 249, 246, 0.92);
+            max-width: 660px;
+            margin: 0 auto;
+        }
+
+        /* ================= الحاوية الرئيسية ================= */
+        .seasons-container {
+            max-width: 1080px;
+            width: 92%;
+            margin: 40px auto 56px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .section-block {
+            background-color: var(--ivory-card);
+            border: 1px solid var(--gold-soft);
+            border-radius: 10px;
+            padding: 26px 28px 30px;
+            box-shadow: 0 8px 24px rgba(24, 47, 35, 0.04);
+        }
+
+        .section-heading {
+            font-family: 'Cinzel', 'Cormorant Garamond', serif;
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: var(--forest-green);
+            letter-spacing: 0.8px;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--gold-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .section-badge {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--gold-muted);
+            background-color: var(--ivory-warm);
+            border: 1px solid var(--gold-soft);
+            padding: 2px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        /* مساحة فارغة مجهزة للأقسام المطلوب تعبئتها */
+        .empty-slot-box {
+            min-height: 130px;
+            border: 1px dashed rgba(194, 163, 99, 0.45);
+            border-radius: 8px;
+            background-color: var(--ivory-bg);
+            padding: 18px;
+        }
+
+        /* ================= كروت القطارات البانورامية الثلاثة ================= */
+        .trains-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .train-card {
+            background-color: var(--ivory-bg);
+            border: 1px solid var(--gold-soft);
+            border-radius: 9px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .train-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--matte-gold);
+            box-shadow: 0 10px 22px rgba(24, 47, 35, 0.07);
+        }
+
+        .train-card img {
+            width: 100%;
+            height: 168px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--gold-soft);
+        }
+
+        .train-card-body {
+            padding: 16px 16px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .train-card-body h3 {
+            font-family: 'Cinzel', 'Cormorant Garamond', serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--forest-green);
+        }
+
+        .train-card-body p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        .cta-row {
+            margin-top: 22px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-gold-link {
+            display: inline-block;
+            background-color: var(--matte-gold);
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(194, 163, 99, 0.25);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-gold-link:hover {
+            background-color: var(--gold-muted);
+            transform: translateY(-1px);
+        }
+
+        /* ================= زر أيقونة السماعة للتحكم في صوت نسيم الألب ================= */
+        .ambient-sound-btn {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1.5px solid var(--matte-gold);
+            background-color: rgba(19, 42, 30, 0.92);
+            color: #F3E5C0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            z-index: 1200;
+            transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .ambient-sound-btn:hover {
+            transform: scale(1.06);
+            background-color: var(--forest-light);
+        }
+
+        .ambient-sound-btn.is-muted {
+            color: rgba(243, 229, 192, 0.55);
+            border-color: rgba(194, 163, 99, 0.45);
+        }
+
+        .ambient-sound-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        /* ================= التذييل (Footer) ================= */
+        footer {
+            background-color: var(--forest-dark);
+            color: var(--ivory-bg);
+            text-align: center;
+            padding: 24px 5%;
+            border-top: 1px solid rgba(194, 163, 99, 0.4);
+        }
+
+        footer a {
+            color: var(--matte-gold);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 900px) {
+            .trains-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .seasons-hero {
+                min-height: 360px;
+                padding: 58px 5%;
+            }
+
+            .seasons-hero h1 {
+                font-size: 1.85rem;
+            }
+
+            .section-block {
+                padding: 20px 16px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- استدعاء ملف الناف بار المنفصل (Navbar.html) -->
+    <div id="navbar-placeholder"></div>
+    <script>
+        (function loadNavbar() {
+            const placeholder = document.getElementById('navbar-placeholder');
+            if (!placeholder) return;
+
+            fetch('Navbar.html')
+                .then((res) => {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.text();
+                })
+                .then((html) => {
+                    const range = document.createRange();
+                    range.selectNode(placeholder);
+                    placeholder.replaceWith(range.createContextualFragment(html));
+                })
+                .catch((err) => {
+                    console.warn('Could not load Navbar.html:', err);
+                    if (window.location.protocol === 'file:') {
+                        placeholder.innerHTML = `
+                            <div style="background:#182F23;color:#C2A363;text-align:center;padding:10px 16px;font-size:0.85rem;border-bottom:1px solid rgba(194,163,99,0.45);">
+                                Open via <strong>Live Server</strong> or <strong>Node/Express</strong> so <code>Navbar.html</code> loads automatically.
+                            </div>
+                        `;
+                    }
+                });
+        })();
+    </script>
+
+    <!-- بانر المواسم والقطارات البانورامية (فيديو خلفية) -->
+    <section class="seasons-hero" aria-label="Seasons and Panoramic Trains">
+        <video class="hero-bg-video"
+               autoplay
+               muted
+               loop
+               playsinline
+               preload="metadata"
+               poster="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80">
+            <!-- غيّري اسم الملف لاسم الفيديو الموجود عندك في فولدر المشروع -->
+            <source src="alpine-train.mp4" type="video/mp4">
+        </video>
+
+        <div class="seasons-hero-inner">
+            <span class="seasons-kicker">Alpine Seasons &amp; Heritage Rail</span>
+            <h1>Swiss Seasons &amp; Panoramic Trains</h1>
+            <p>
+                Discover signature alpine routes across snow-draped winter peaks, emerald summer valleys,
+                and golden autumn passes aboard Switzerland's iconic trains.
+            </p>
+        </div>
+    </section>
+
+    <main class="seasons-container">
+
+        <!-- 1. كارد / قسم مقارنة المواسم والقطارات (مفرغ مع ملاحظات إرشادية) -->
+        <!-- TODO [Section 01 - Seasonal Rail & Altitude Matrix]:
+             هنا المفروض تبني جدول مقارنة المواسم (Winter Peak / Summer Meadow / Autumn Gold)
+             مع أسعار التذاكر أو الارتفاعات أو مدة الرحلة لكل مسار قطار.
+             ابحث عن: "HTML table thead tbody th td responsive table" -->
+        <section class="section-block" aria-labelledby="matrix-heading">
+            <h2 class="section-heading" id="matrix-heading">
+                Seasonal Rail &amp; Altitude Matrix
+                <span class="section-badge">01 • Seasons</span>
+            </h2>
+
+            <div class="empty-slot-box">
+                <!-- ضع جدول المواسم والقطارات هنا -->
+            </div>
+        </section>
+
+        <!-- 2. كروت القطارات البانورامية (محفوظة كما هي في الصورة) -->
+        <section class="section-block" aria-labelledby="trains-heading">
+            <h2 class="section-heading" id="trains-heading">
+                Signature Panoramic Trains
+                <span class="section-badge">02 • Fleet</span>
+            </h2>
+
+            <div class="trains-grid">
+                <article class="train-card">
+                    <img src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?auto=format&fit=crop&w=900&q=80" alt="Bernina Express through Swiss Alps">
+                    <div class="train-card-body">
+                        <h3>Bernina Express</h3>
+                        <p>
+                            Dramatic spiral viaducts and glacier views climbing toward crisp alpine air and serene mountain passes.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="train-card">
+                    <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=900&q=80" alt="Glacier Express panoramic windows">
+                    <div class="train-card-body">
+                        <h3>Glacier Express</h3>
+                        <p>
+                            Floor-to-ceiling panoramic glass linking refined alpine resorts through deep gorges and snowy summits.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="train-card">
+                    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=80" alt="GoldenPass route beside alpine lake">
+                    <div class="train-card-body">
+                        <h3>GoldenPass</h3>
+                        <p>
+                            Smooth transition from tranquil emerald lakes and vineyards to quiet high-altitude chalets.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. كارد / قسم جدول مواعيد القطارات (مفرغ مع ملاحظات إرشادية) -->
+        <!-- TODO [Section 03 - Daily Panoramic Timetable]:
+             هنا المفروض تضيف مواعيد انطلاق ووصول القطارات اليومية (زي Glacier Express و Bernina Express و GoldenPass).
+             ابحث عن: "HTML pre tag formatted schedule timetable CSS" -->
+        <section class="section-block" aria-labelledby="timetable-heading">
+            <h2 class="section-heading" id="timetable-heading">
+                Daily Panoramic Timetable
+                <span class="section-badge">03 • Schedule</span>
+            </h2>
+
+            <div class="empty-slot-box">
+                <!-- ضع جدول مواعيد القطارات هنا -->
+            </div>
+
+            <div class="cta-row">
+                <a href="plan.html" class="btn-gold-link">Design Your Stay</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ملف الصوت الخلفي وأيقونة السماعة (مرتبط بـ script.js) -->
+    <audio id="alpineAmbientAudio" loop preload="auto">
+        <source src="main audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <button type="button"
+            id="ambientSoundToggle"
+            class="ambient-sound-btn is-muted"
+            aria-label="Toggle alpine ambient audio"
+            title="Toggle Alpine Ambient Audio">
+        <svg id="speakerIconOn" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+        <svg id="speakerIconOff" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+        </svg>
+    </button>
+
+    <!-- التذييل (Footer) -->
+    <footer>
+        <p>
+            <strong>SWISS ALPINE LUXURY</strong> &copy; 2026 Luxury Swiss Travel Gateway
+        </p>
+        <p>
+            <small>
+                All rights reserved &nbsp;|&nbsp;
+                <a href="index.html">Return to Home</a>
+            </small>
+        </p>
+    </footer>
+
+    <!-- استدعاء ملف الصوت والتحكم الرئيسي -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Design your bespoke luxury stay across the Swiss Alps, panoramic trains, and private experiences.">
+    <title>SWISS ALPINE LUXURY | Design Your Stay</title>
+
+    <!-- استدعاء خطوط أنيقة ومستقيمة تناسب طابع Quiet Luxury -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Internal CSS -->
+    <style>
+        /* المتغيرات اللونية للطابع السويسري الفاخر */
+        :root {
+            --ivory-bg: #FAF9F6;
+            --ivory-card: #FFFFFF;
+            --ivory-warm: #FCF9F0;
+            --forest-dark: #132A1E;
+            --forest-green: #182F23;
+            --forest-light: #28523D;
+            --matte-gold: #C2A363;
+            --gold-muted: #B89B5E;
+            --gold-bright: #DFC68E;
+            --gold-soft: rgba(194, 163, 99, 0.35);
+            --text-dark: #1E2421;
+            --text-muted: #5C6661;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-style: normal;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--ivory-bg);
+            color: var(--text-dark);
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            line-height: 1.75;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= مقدمة الصفحة (Page Header Banner) ================= */
+        .stay-hero {
+            background: linear-gradient(180deg, rgba(24, 47, 35, 0.04) 0%, rgba(194, 163, 99, 0.08) 100%);
+            border-bottom: 1px solid var(--gold-soft);
+            padding: 46px 5% 32px;
+            text-align: center;
+        }
+
+        .stay-hero-inner {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .stay-kicker {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: var(--gold-muted);
+            margin-bottom: 8px;
+        }
+
+        .stay-hero h1 {
+            font-family: 'Cinzel', 'Cormorant Garamond', serif;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--forest-green);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .stay-hero p {
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            max-width: 660px;
+            margin: 0 auto;
+        }
+
+        /* ================= الحاوية الرئيسية للفورم ================= */
+        .plan-container {
+            max-width: 980px;
+            width: 92%;
+            margin: 34px auto 52px;
+            flex: 1;
+        }
+
+        .stay-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* بطاقات الأقسام الثلاثة للفورم */
+        .form-card {
+            background-color: var(--ivory-card);
+            border: 1px solid var(--gold-soft);
+            border-radius: 10px;
+            padding: 24px 28px 28px;
+            box-shadow: 0 8px 24px rgba(24, 47, 35, 0.04);
+            position: relative;
+        }
+
+        .form-card-title {
+            font-family: 'Cinzel', 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--forest-green);
+            letter-spacing: 0.8px;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--gold-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .form-card-title span.step-tag {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--gold-muted);
+            background-color: var(--ivory-warm);
+            border: 1px solid var(--gold-soft);
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        /* مساحة فارغة مجهزة داخل كل كارد لحين إضافة الحقول */
+        .card-slot-placeholder {
+            min-height: 110px;
+            border: 1px dashed rgba(194, 163, 99, 0.45);
+            border-radius: 8px;
+            background-color: var(--ivory-bg);
+            padding: 18px;
+        }
+
+        /* ================= زر أيقونة السماعة للتحكم في صوت نسيم الألب ================= */
+        .ambient-sound-btn {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1.5px solid var(--matte-gold);
+            background-color: rgba(19, 42, 30, 0.92);
+            color: #F3E5C0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            z-index: 1200;
+            transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .ambient-sound-btn:hover {
+            transform: scale(1.06);
+            background-color: var(--forest-light);
+        }
+
+        .ambient-sound-btn.is-muted {
+            color: rgba(243, 229, 192, 0.55);
+            border-color: rgba(194, 163, 99, 0.45);
+        }
+
+        .ambient-sound-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        /* ================= التذييل (Footer) ================= */
+        footer {
+            background-color: var(--forest-dark);
+            color: var(--ivory-bg);
+            text-align: center;
+            padding: 24px 5%;
+            border-top: 1px solid rgba(194, 163, 99, 0.4);
+        }
+
+        footer a {
+            color: var(--matte-gold);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 780px) {
+            .form-card {
+                padding: 20px 18px 22px;
+            }
+
+            .stay-hero h1 {
+                font-size: 1.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- استدعاء ملف الناف بار المنفصل (Navbar.html) -->
+    <!-- ملاحظة: يتطلب تشغيل الصفحة عبر سيرفر (Live Server أو Node/Express) ليعمل fetch('Navbar.html') -->
+    <div id="navbar-placeholder"></div>
+    <script>
+        fetch('Navbar.html')
+            .then((res) => res.text())
+            .then((html) => {
+                const container = document.getElementById('navbar-placeholder');
+                const range = document.createRange();
+                range.selectNode(container);
+                container.replaceWith(range.createContextualFragment(html));
+            })
+            .catch((err) => console.warn('Could not load Navbar.html:', err));
+    </script>
+
+    <!-- مقدمة صفحة تصميم الإقامة -->
+    <section class="stay-hero" aria-label="Design Your Stay Introduction">
+        <div class="stay-hero-inner">
+            <span class="stay-kicker">Bespoke Alpine Concierge</span>
+            <h1>Design Your Alpine Stay</h1>
+            <p>
+                Craft your private escape across Switzerland—selecting your departure and arrival peaks,
+                panoramic rail routes, serene travel dates, and tailored alpine experiences.
+            </p>
+        </div>
+    </section>
+
+    <!-- المحتوى الرئيسي وتقسيمات الفورم -->
+    <main class="plan-container">
+        <form id="designStayForm" class="stay-form" novalidate>
+
+            <!-- القسم الأول: المعلومات والوجهة (Route & Guest Details) -->
+            <!-- TODO [Section 01 - Route & Guest Details]:
+                 هنا المفروض تضيف حقول بيانات الضيف والمسار مثل:
+                 الاسم، البريد الإلكتروني، محطة الانطلاق، والوجهة في جبال الألب.
+                 ابحث عن: "HTML form inputs label select grid layout" -->
+            <section class="form-card" aria-labelledby="sec-route-title">
+                <h2 class="form-card-title" id="sec-route-title">
+                    Route &amp; Guest Details
+                    <span class="step-tag">01</span>
+                </h2>
+
+                <div class="card-slot-placeholder">
+                    <!-- ضع عناصر القسم الأول هنا -->
+                </div>
+            </section>
+
+            <!-- القسم الثاني: خيارات الإقامة والقطارات (Stay & Train Preferences) -->
+            <!-- TODO [Section 02 - Stay & Train Preferences]:
+                 هنا المفروض تضيف خيارات الإقامة والرحلة مثل:
+                 تاريخ الوصول والمغادرة، درجة القطار البانورامي، عدد الضيوف، ومستوى هدوء الرحلة (slider).
+                 ابحث عن: "HTML input type date number range slider label" -->
+            <section class="form-card" aria-labelledby="sec-stay-title">
+                <h2 class="form-card-title" id="sec-stay-title">
+                    Stay &amp; Train Preferences
+                    <span class="step-tag">02</span>
+                </h2>
+
+                <div class="card-slot-placeholder">
+                    <!-- ضع عناصر القسم الثاني هنا -->
+                </div>
+            </section>
+
+            <!-- القسم الثالث: تخصيص التجربة والأنشطة (Experience Customization) -->
+            <!-- TODO [Section 03 - Experience Customization]:
+                 هنا المفروض تضيف التخصيص والأنشطة مثل:
+                 اختيار لون الطابع (color)، أنشطة مخصصة (checkboxes)، رفع ملف VIP (file)، ملاحظات، وأزرار الإرسال/الإعادة.
+                 ابحث عن: "HTML input type color checkbox file textarea form submit reset" -->
+            <section class="form-card" aria-labelledby="sec-exp-title">
+                <h2 class="form-card-title" id="sec-exp-title">
+                    Experience Customization
+                    <span class="step-tag">03</span>
+                </h2>
+
+                <div class="card-slot-placeholder">
+                    <!-- ضع عناصر القسم الثالث هنا -->
+                </div>
+            </section>
+
+        </form>
+    </main>
+
+    <!-- ملف الصوت الخلفي وأيقونة السماعة (مرتبط بـ script.js) -->
+    <audio id="alpineAmbientAudio" loop preload="auto">
+        <source src="main audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <button type="button"
+            id="ambientSoundToggle"
+            class="ambient-sound-btn is-muted"
+            aria-label="Toggle alpine ambient audio"
+            title="Toggle Alpine Ambient Audio">
+        <svg id="speakerIconOn" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+        <svg id="speakerIconOff" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+        </svg>
+    </button>
+
+    <!-- التذييل (Footer) -->
+    <footer>
+        <p>
+            <strong>SWISS ALPINE LUXURY</strong> &copy; 2026 Luxury Swiss Travel Gateway
+        </p>
+        <p>
+            <small>
+                All rights reserved &nbsp;|&nbsp;
+                <a href="index.html">Return to Home</a>
+            </small>
+        </p>
+    </footer>
+
+    <!-- استدعاء ملف الصوت والتحكم الرئيسي -->
+    <script src="script.js"></script>
+
+    <!-- تفاعل الفورم: تحديث القيم المباشرة، إعادة التعيين، ومعالجة الإرسال -->
+    <script>
+        (function () {
+            const form = document.getElementById('designStayForm');
+            if (!form) return;
+
+            // 1. تحديث قيمة شريط التمرير (Range Slider) لحظيًا
+            const paceInput = document.getElementById('serenityPace');
+            const paceValue = document.getElementById('serenityPaceValue');
+            if (paceInput && paceValue) {
+                const syncPace = () => {
+                    paceValue.textContent = `${paceInput.value} / 5`;
+                };
+                paceInput.addEventListener('input', syncPace);
+                syncPace();
+            }
+
+            // 2. تحديث كود اللون المختار وتلوين حدود شارة اللون
+            const colorInput = document.getElementById('tripMoodColor');
+            const colorLabel = document.getElementById('tripMoodColorLabel');
+            if (colorInput && colorLabel) {
+                const syncColor = () => {
+                    const hex = colorInput.value.toUpperCase();
+                    colorLabel.textContent = `Selected Accent (${hex})`;
+                    colorLabel.style.color = '#182F23';
+                };
+                colorInput.addEventListener('input', syncColor);
+                syncColor();
+            }
+
+            // 3. عرض اسم ملف الـ VIP المرفوع عند اختياره
+            const vipFileInput = document.getElementById('vipBriefFile');
+            const vipFileNameLabel = document.getElementById('vipFileName');
+            if (vipFileInput && vipFileNameLabel) {
+                vipFileInput.addEventListener('change', () => {
+                    const file = vipFileInput.files && vipFileInput.files[0];
+                    vipFileNameLabel.textContent = file ? `Selected: ${file.name}` : 'No file selected';
+                });
+            }
+
+            // 4. إعادة ضبط القيم المعروضة وإخفاء رسالة التأكيد عند الضغط على Reset
+            const confirmationBox = document.getElementById('stayConfirmation');
+            form.addEventListener('reset', () => {
+                setTimeout(() => {
+                    if (paceInput && paceValue) {
+                        paceValue.textContent = `${paceInput.defaultValue || 4} / 5`;
+                    }
+                    if (colorInput && colorLabel) {
+                        const defaultHex = (colorInput.defaultValue || '#182F23').toUpperCase();
+                        colorLabel.textContent = `Selected Accent (${defaultHex})`;
+                    }
+                    if (vipFileNameLabel) {
+                        vipFileNameLabel.textContent = 'No file selected';
+                    }
+                    if (confirmationBox) {
+                        confirmationBox.classList.remove('is-visible');
+                    }
+                }, 0);
+            });
+
+            // 5. معالجة إرسال الفورم وعرض ملخص الإقامة المختارة
+            const summaryText = document.getElementById('staySummaryText');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const guestName = document.getElementById('guestName')?.value.trim() || 'Alpine Guest';
+                const departure = document.getElementById('departureStation')?.value || 'Not specified';
+                const destination = document.getElementById('arrivalDestination')?.value || 'Not specified';
+                const train = document.getElementById('panoramicTrain')?.value || 'Not specified';
+                const guests = document.getElementById('guestsCount')?.value || '1';
+                const pace = paceInput ? `${paceInput.value} / 5` : '—';
+
+                const selectedExperiences = Array.from(
+                    form.querySelectorAll('input[name="experiences"]:checked')
+                ).map((cb) => cb.value);
+
+                const experiencesText = selectedExperiences.length
+                    ? selectedExperiences.join(', ')
+                    : 'None selected yet';
+
+                if (confirmationBox && summaryText) {
+                    summaryText.textContent =
+                        `${guestName} — Route: ${departure} to ${destination} | Train: ${train} | ` +
+                        `Guests: ${guests} | Pace: ${pace} | Experiences: ${experiencesText}.`;
+                    confirmationBox.classList.add('is-visible');
+                    confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+
+                // TODO [Backend / API Hook]: لو حابب تبعت بيانات الفورم لـ Node/Express بـ fetch('/api/stay', { method: 'POST', ... }) حطها هنا
+            });
+        })();
+    </script>
+</body>
+</html>
