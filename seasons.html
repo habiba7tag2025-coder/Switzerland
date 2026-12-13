@@ -65,13 +65,10 @@
 
         .hero-bg-video {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            min-width: 100%;
-            min-height: 100%;
-            width: auto;
-            height: auto;
-            transform: translate(-50%, -50%);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             object-fit: cover;
             z-index: 0;
             pointer-events: none;
@@ -170,51 +167,39 @@
             white-space: nowrap;
         }
 
-        /* مساحة فارغة مجهزة للأقسام المطلوب تعبئتها */
-        .empty-slot-box {
-            min-height: 130px;
-            border: 1px dashed rgba(194, 163, 99, 0.45);
-            border-radius: 8px;
-            background-color: var(--ivory-bg);
-            padding: 18px;
-        }
-
         /* ================= كروت القطارات البانورامية الثلاثة ================= */
         .trains-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
+            align-items: stretch;
         }
 
         .train-card {
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
             background-color: var(--ivory-bg);
             border: 1px solid var(--gold-soft);
             border-radius: 9px;
             overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .train-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--matte-gold);
-            box-shadow: 0 10px 22px rgba(24, 47, 35, 0.07);
         }
 
         .train-card img {
             width: 100%;
-            height: 168px;
+            height: 170px;
             object-fit: cover;
             display: block;
-            border-bottom: 1px solid var(--gold-soft);
+            flex-shrink: 0;
         }
 
         .train-card-body {
-            padding: 16px 16px 18px;
             flex: 1;
             display: flex;
             flex-direction: column;
+            padding: 16px;
             gap: 6px;
         }
 
@@ -330,6 +315,105 @@
                 padding: 20px 16px 24px;
             }
         }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .rail-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--ivory-card);
+            font-size: 0.92rem;
+        }
+
+        .rail-table th,
+        .rail-table td {
+            padding: 12px 14px;
+            border: 1px solid var(--gold-soft);
+            text-align: left;
+        }
+
+        .rail-table thead th {
+            background-color: var(--forest-green);
+            color: var(--ivory-bg);
+            font-weight: 700;
+        }
+
+        .rail-table tbody tr:nth-child(even) {
+            background-color: var(--ivory-warm);
+        }
+
+        .season-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .filter-btn {
+            background-color: var(--ivory-warm);
+            color: var(--forest-green);
+            border: 1px solid var(--gold-soft);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .filter-btn.is-active {
+            background-color: var(--forest-green);
+            color: var(--ivory-bg);
+            border-color: var(--forest-green);
+        }
+
+        .rail-table tbody tr,
+        .train-card {
+            cursor: pointer;
+        }
+
+        .rail-table tbody tr.is-selected,
+        .train-card.is-selected {
+            outline: 1.5px solid var(--matte-gold);
+            background-color: rgba(194, 163, 99, 0.12);
+        }
+
+        /* تثبيت مقاسات كروت القطارات الثلاثة بنفس الحجم */
+        .section-block .trains-grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 20px !important;
+            align-items: stretch !important;
+        }
+
+        .section-block .train-card {
+            width: 100% !important;
+            height: 100% !important;
+            min-width: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .section-block .train-card img {
+            width: 100% !important;
+            height: 170px !important;
+            max-height: 170px !important;
+            object-fit: cover !important;
+            display: block !important;
+        }
+
+        .section-block .train-card-body {
+            flex: 1 1 auto !important;
+        }
+
+        @media (max-width: 720px) {
+            .section-block .trains-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -389,23 +473,80 @@
 
     <main class="seasons-container">
 
-        <!-- 1. كارد / قسم مقارنة المواسم والقطارات (مفرغ مع ملاحظات إرشادية) -->
-        <!-- TODO [Section 01 - Seasonal Rail & Altitude Matrix]:
-             هنا المفروض تبني جدول مقارنة المواسم (Winter Peak / Summer Meadow / Autumn Gold)
-             مع أسعار التذاكر أو الارتفاعات أو مدة الرحلة لكل مسار قطار.
-             ابحث عن: "HTML table thead tbody th td responsive table" -->
+        <!-- 1. قسم مقارنة المواسم والقطارات -->
         <section class="section-block" aria-labelledby="matrix-heading">
             <h2 class="section-heading" id="matrix-heading">
                 Seasonal Rail &amp; Altitude Matrix
                 <span class="section-badge">01 • Seasons</span>
             </h2>
 
-            <div class="empty-slot-box">
-                <!-- ضع جدول المواسم والقطارات هنا -->
+            <div class="season-filter-bar" role="group" aria-label="Filter seasonal rail tables">
+                <button type="button" class="filter-btn is-active" data-season="all">All Seasons</button>
+                <button type="button" class="filter-btn" data-season="Winter Peak">Winter Peak</button>
+                <button type="button" class="filter-btn" data-season="Summer Meadow">Summer Meadow</button>
+                <button type="button" class="filter-btn" data-season="Autumn Gold">Autumn Gold</button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="rail-table" id="seasonsMatrixTable">
+                    <thead>
+                        <tr>
+                            <th>Season</th>
+                            <th>Train Route</th>
+                            <th>Max Altitude</th>
+                            <th>Duration</th>
+                            <th>Ticket Price</th>
+                        </tr>
+                    </thead>
+                    <tbody id="seasonTableBody">
+                        <tr data-season="Winter Peak">
+                            <td>Winter Peak</td>
+                            <td>Bernina Express</td>
+                            <td>2,253 m</td>
+                            <td>~4h 30m</td>
+                            <td>CHF 145</td>
+                        </tr>
+                        <tr data-season="Winter Peak">
+                            <td>Winter Peak</td>
+                            <td>Glacier Express (Winter Panorama)</td>
+                            <td>2,033 m</td>
+                            <td>~8h 00m</td>
+                            <td>CHF 210</td>
+                        </tr>
+                        <tr data-season="Summer Meadow">
+                            <td>Summer Meadow</td>
+                            <td>Glacier Express</td>
+                            <td>2,033 m</td>
+                            <td>~8h 00m</td>
+                            <td>CHF 210</td>
+                        </tr>
+                        <tr data-season="Summer Meadow">
+                            <td>Summer Meadow</td>
+                            <td>Bernina Express (Alpine Pass)</td>
+                            <td>2,253 m</td>
+                            <td>~4h 30m</td>
+                            <td>CHF 145</td>
+                        </tr>
+                        <tr data-season="Autumn Gold">
+                            <td>Autumn Gold</td>
+                            <td>GoldenPass</td>
+                            <td>1,274 m</td>
+                            <td>~3h 15m</td>
+                            <td>CHF 95</td>
+                        </tr>
+                        <tr data-season="Autumn Gold">
+                            <td>Autumn Gold</td>
+                            <td>Bernina Express (Autumn Route)</td>
+                            <td>2,253 m</td>
+                            <td>~4h 30m</td>
+                            <td>CHF 145</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 
-        <!-- 2. كروت القطارات البانورامية (محفوظة كما هي في الصورة) -->
+        <!-- 2. كروت القطارات البانورامية -->
         <section class="section-block" aria-labelledby="trains-heading">
             <h2 class="section-heading" id="trains-heading">
                 Signature Panoramic Trains
@@ -445,18 +586,44 @@
             </div>
         </section>
 
-        <!-- 3. كارد / قسم جدول مواعيد القطارات (مفرغ مع ملاحظات إرشادية) -->
-        <!-- TODO [Section 03 - Daily Panoramic Timetable]:
-             هنا المفروض تضيف مواعيد انطلاق ووصول القطارات اليومية (زي Glacier Express و Bernina Express و GoldenPass).
-             ابحث عن: "HTML pre tag formatted schedule timetable CSS" -->
+        <!-- 3. جدول مواعيد القطارات -->
         <section class="section-block" aria-labelledby="timetable-heading">
             <h2 class="section-heading" id="timetable-heading">
                 Daily Panoramic Timetable
                 <span class="section-badge">03 • Schedule</span>
             </h2>
 
-            <div class="empty-slot-box">
-                <!-- ضع جدول مواعيد القطارات هنا -->
+            <div class="table-responsive">
+                <table class="rail-table">
+                    <thead>
+                        <tr>
+                            <th>Departure</th>
+                            <th>Arrival</th>
+                            <th>Train</th>
+                            <th>Route</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>08:00</td>
+                            <td>12:35</td>
+                            <td>Bernina Express</td>
+                            <td>Chur to Tirano</td>
+                        </tr>
+                        <tr>
+                            <td>09:15</td>
+                            <td>17:10</td>
+                            <td>Glacier Express</td>
+                            <td>St. Moritz to Zermatt</td>
+                        </tr>
+                        <tr>
+                            <td>11:05</td>
+                            <td>14:20</td>
+                            <td>GoldenPass</td>
+                            <td>Montreux to Interlaken</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
 
             <div class="cta-row">
@@ -496,6 +663,55 @@
             </small>
         </p>
     </footer>
+
+    <script>
+        (function initSeasonTabs() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const rows = document.querySelectorAll('#seasonTableBody tr');
+            const infoText = document.getElementById('seasonSelectionText');
+            const planLink = document.getElementById('seasonPlanLink');
+
+            const seasonConfig = {
+                'all': {
+                    text: '<strong>All Seasons:</strong> Showing seasonal routes across winter, summer, and autumn.',
+                    href: 'plan.html'
+                },
+                'Winter Peak': {
+                    text: '<strong>Winter Peak:</strong> Snow-covered alpine passes, crisp mountain air, and winter panoramic journeys.',
+                    href: 'plan.html?season=Winter%20Peak'
+                },
+                'Summer Meadow': {
+                    text: '<strong>Summer Meadow:</strong> Emerald valleys, high-altitude meadows, and clear glacier views.',
+                    href: 'plan.html?season=Summer%20Meadow'
+                },
+                'Autumn Gold': {
+                    text: '<strong>Autumn Gold:</strong> Golden alpine foliage, calm lakeside transitions, and scenic rail passes.',
+                    href: 'plan.html?season=Autumn%20Gold'
+                }
+            };
+
+            function switchSeason(seasonName) {
+                filterButtons.forEach((btn) => {
+                    btn.classList.toggle('is-active', btn.dataset.season === seasonName);
+                });
+
+                rows.forEach((row) => {
+                    const showRow = seasonName === 'all' || row.dataset.season === seasonName;
+                    row.style.display = showRow ? '' : 'none';
+                });
+
+                const current = seasonConfig[seasonName] || seasonConfig['all'];
+                if (infoText) infoText.innerHTML = current.text;
+                if (planLink) planLink.href = current.href;
+            }
+
+            filterButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    switchSeason(btn.dataset.season);
+                });
+            });
+        })();
+    </script>
 
     <!-- استدعاء ملف الصوت والتحكم الرئيسي -->
     <script src="script.js"></script>
